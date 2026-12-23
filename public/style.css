@@ -211,7 +211,7 @@ button,input{font:inherit}
 
 /* Reliable multilingual, full-colour emoji rendering */
 .qb-widget,.qb-widget button,.qb-widget input,.qb-widget .bubble,.qb-widget .bot-reply,.qb-widget .user-message{
-  font-family:Tahoma,Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";
+  font-family:Tahoma,Arial,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla",sans-serif;
   font-variant-emoji:normal;
 }
 .qb-widget .bubble,.qb-widget .bot-reply,.qb-widget .user-message,.qb-widget .welcome-chip,
