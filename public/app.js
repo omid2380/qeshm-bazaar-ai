@@ -81,19 +81,26 @@
       const node=document.createElement('div');node.className=kind;node.textContent=text;messages.appendChild(node);
       currentMessages.push({text,kind});messages.scrollTop=messages.scrollHeight;persist();
     }
-    function send(text){
+    const API_URL=window.QB_Z_API_URL||'https://qeshm-bazaar-z-api.YOUR-SUBDOMAIN.workers.dev/api/chat';
+    async function send(text){
       const value=String(text||'').trim();if(!value)return;
       appendMessage(value,'user-message');input.value='';
-      appendMessage('برای دیدن محصولات واقعی، قیمت‌ها و ثبت سفارش از فروشگاه قشم بازار دیدن کن. 🧡','typing');
-      const answer=messages.lastElementChild;
-      if(answer){
-        answer.classList.add('assistant-store-answer');
-        const link=document.createElement('a');
-        link.href=STORE_URL;link.target='_blank';link.rel='noopener noreferrer';
-        link.textContent='🛍️ ورود به قشم بازار';
-        answer.appendChild(document.createElement('br'));
-        answer.appendChild(link);
-      }
+      const thinking=document.createElement('div');
+      thinking.className='typing';thinking.textContent='یه لحظه رفیق، دارم فکر می‌کنم... 🧡';
+      messages.appendChild(thinking);messages.scrollTop=messages.scrollHeight;
+      try{
+        const history=currentMessages.filter(item=>item.kind==='user-message'||item.kind==='bot-reply').slice(-12)
+          .map(item=>({role:item.kind==='user-message'?'user':'assistant',content:item.text}));
+        const response=await fetch(API_URL,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({messages:history})});
+        const data=await response.json().catch(()=>({}));
+        if(!response.ok)throw new Error(data.error||'ارتباط با دستیار برقرار نشد.');
+        const reply=String(data.reply||'').trim();
+        if(!reply)throw new Error('پاسخ خالی از سرور دریافت شد.');
+        appendMessage(reply,'bot-reply');
+      }catch(error){
+        appendMessage('وای، فعلاً نتونستم به مغز هوشمندم وصل بشم! 😅 چند لحظه دیگه دوباره امتحان کن.','bot-reply');
+        console.error('Z API error:',error);
+      }finally{thinking.remove();}
     }
     form.addEventListener('submit',event=>{event.preventDefault();send(input.value);});
     messages.addEventListener('click',event=>{const button=event.target.closest('.quick-actions button');if(button)send(button.dataset.prompt||button.textContent);});
