@@ -3,6 +3,7 @@
   const launcher = document.getElementById('qbLauncher');
   const close = document.getElementById('qbClose');
   const minimize = document.getElementById('qbMinimize');
+  const fullscreen = document.getElementById('qbFullscreen');
   const form = document.getElementById('qbForm');
   const input = document.getElementById('qbInput');
   const messages = document.getElementById('qbMessages');
@@ -10,11 +11,18 @@
   function setOpen(open) {
     panel.classList.toggle('open', open);
     panel.setAttribute('aria-hidden', String(!open));
+    if (!open) setFullscreen(false);
     if (open) window.setTimeout(() => input.focus(), 220);
+  }
+  function setFullscreen(enabled) {
+    panel.classList.toggle('fullscreen', enabled);
+    fullscreen.setAttribute('aria-label', enabled ? 'خروج از تمام صفحه' : 'تمام صفحه');
+    fullscreen.title = enabled ? 'خروج از تمام صفحه' : 'تمام صفحه';
   }
   launcher.addEventListener('click', () => setOpen(!panel.classList.contains('open')));
   close.addEventListener('click', () => setOpen(false));
   minimize.addEventListener('click', () => setOpen(false));
+  fullscreen.addEventListener('click', () => setFullscreen(!panel.classList.contains('fullscreen')));
 
   function appendUserMessage(text) {
     const node = document.createElement('div');
@@ -59,6 +67,9 @@
     button.addEventListener('click', () => send(button.dataset.prompt || button.textContent));
   });
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape') setOpen(false);
+    if (event.key === 'Escape') {
+      if (panel.classList.contains('fullscreen')) setFullscreen(false);
+      else setOpen(false);
+    }
   });
 })();
