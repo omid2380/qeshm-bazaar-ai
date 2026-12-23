@@ -81,7 +81,7 @@
       const node=document.createElement('div');node.className=kind;node.textContent=text;messages.appendChild(node);
       currentMessages.push({text,kind});messages.scrollTop=messages.scrollHeight;persist();
     }
-    const API_URL=window.QB_Z_API_URL||'https://qeshm-bazaar-z-api.YOUR-SUBDOMAIN.workers.dev/api/chat';
+    const API_URL=window.QB_Z_API_URL||'https://qeshm-bazaar-z-api.omiddaryado2380.workers.dev/api/chat';
     async function send(text){
       const value=String(text||'').trim();if(!value)return;
       appendMessage(value,'user-message');input.value='';
