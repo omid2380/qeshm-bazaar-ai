@@ -34,6 +34,7 @@
           </div>
         </div>
         <div class="header-actions">
+          <button id="qbSettings" class="icon-btn" aria-label="تنظیمات ظاهری" title="تنظیمات">⚙</button>
           <button id="qbNewChat" class="icon-btn" aria-label="چت جدید" title="چت جدید">＋</button>
           <button id="qbChatList" class="icon-btn" aria-label="فهرست چت‌ها" title="فهرست چت‌ها">☰</button>
           <button id="qbMinimize" class="icon-btn" aria-label="کوچک کردن پنجره" title="کوچک کردن">−</button>
@@ -45,6 +46,20 @@
         </div>
       </header>
 
+      <section class="qb-settings-panel" id="qbSettingsPanel" aria-label="تنظیمات ظاهر" hidden>
+        <div class="qb-settings-title">ظاهر Z رو دلخواه کن! 🎨</div>
+        <div class="qb-settings-caption">یکی از تم‌ها رو انتخاب کن</div>
+        <div class="qb-theme-grid">
+          <button type="button" class="qb-theme-option" data-theme="default"><span style="--swatch:#f47b20"></span>نارنجی کرمی</button>
+          <button type="button" class="qb-theme-option" data-theme="ocean"><span style="--swatch:#2799b8"></span>اقیانوسی</button>
+          <button type="button" class="qb-theme-option" data-theme="lavender"><span style="--swatch:#9875c9"></span>یاسی</button>
+          <button type="button" class="qb-theme-option" data-theme="mint"><span style="--swatch:#48a88b"></span>نعنایی</button>
+          <button type="button" class="qb-theme-option" data-theme="rose"><span style="--swatch:#d96f8c"></span>صورتی</button>
+          <button type="button" class="qb-theme-option" data-theme="dark"><span style="--swatch:#34313d"></span>شب</button>
+        </div>
+        <label class="qb-custom-color">رنگ دلخواه خودت 🖌️ <input id="qbCustomColor" type="color" value="#f47b20"></label>
+        <button type="button" class="qb-reset-theme" id="qbResetTheme">بازگشت به تم پیش‌فرض ↺</button>
+      </section>
       <div class="qb-history-panel" id="qbHistoryPanel" hidden><div class="qb-history-heading">گفتگوهای قبلی 💬</div><div id="qbHistoryItems" class="qb-history-items"></div></div>
       <div class="qb-body" id="qbMessages" aria-live="polite">
         <div class="welcome-chip">امروز قراره چی پیدا کنیم؟ ✨</div>
