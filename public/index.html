@@ -34,6 +34,8 @@
           </div>
         </div>
         <div class="header-actions">
+          <button id="qbNewChat" class="icon-btn" aria-label="چت جدید" title="چت جدید">＋</button>
+          <button id="qbChatList" class="icon-btn" aria-label="فهرست چت‌ها" title="فهرست چت‌ها">☰</button>
           <button id="qbMinimize" class="icon-btn" aria-label="کوچک کردن پنجره" title="کوچک کردن">−</button>
           <button id="qbFullscreen" class="icon-btn" aria-label="تمام صفحه" title="تمام صفحه">
             <svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
@@ -43,6 +45,7 @@
         </div>
       </header>
 
+      <div class="qb-history-panel" id="qbHistoryPanel" hidden><div class="qb-history-heading">گفتگوهای قبلی 💬</div><div id="qbHistoryItems" class="qb-history-items"></div></div>
       <div class="qb-body" id="qbMessages" aria-live="polite">
         <div class="welcome-chip">امروز قراره چی پیدا کنیم؟ ✨</div>
         <article class="message bot-message">
@@ -66,7 +69,7 @@
         <input id="qbInput" type="text" placeholder="مثلاً یه هدفون خوب می‌خوام..." autocomplete="off" maxlength="1000">
         <button type="submit" aria-label="ارسال پیام" title="ارسال">➤</button>
       </form>
-      <footer class="qb-footer">ساخته شود توسط شرکت AXT با همکاری قشم بازار 🧡</footer>
+      <footer class="qb-footer">ساخته شده توسط شرکت AXT ✨🧡</footer>
     </section>
   </div>
   <script src="./app.js"></script>
