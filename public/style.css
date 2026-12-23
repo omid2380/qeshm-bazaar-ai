@@ -209,27 +209,17 @@ button,input{font:inherit}
 .qb-panel[data-theme="dark"] .qb-footer{color:var(--qb-muted)}
 
 
-/* Emoji typography follows the active theme where the browser supports text-style emoji */
-.qb-panel,
-.qb-panel *{
-  font-variant-emoji:text;
+/* Reliable multilingual, full-colour emoji rendering */
+.qb-widget,.qb-widget button,.qb-widget input,.qb-widget .bubble,.qb-widget .bot-reply,.qb-widget .user-message{
+  font-family:Tahoma,Arial,"Noto Sans",sans-serif,"Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji","Twemoji Mozilla";
+  font-variant-emoji:normal;
 }
-.qb-panel .welcome-chip,
-.qb-panel .message-avatar,
-.qb-panel .quick-title,
-.qb-panel .quick-actions button,
-.qb-panel .qb-settings-title,
-.qb-panel .qb-settings-caption,
-.qb-panel .qb-theme-option,
-.qb-panel .qb-custom-color,
-.qb-panel .qb-reset-theme,
-.qb-panel .qb-history-heading,
-.qb-panel .qb-history-item,
-.qb-panel .qb-history-empty,
-.qb-panel .qb-footer{
-  font-variant-emoji:text;
+.qb-widget .bubble,.qb-widget .bot-reply,.qb-widget .user-message,.qb-widget .welcome-chip,
+.qb-widget .message-avatar,.qb-widget .quick-actions button,.qb-widget .quick-title,
+.qb-widget .qb-footer,.qb-widget .qb-settings-title,.qb-widget .qb-settings-caption,
+.qb-widget .qb-theme-option,.qb-widget .qb-history-heading,.qb-widget .qb-history-item{
+  unicode-bidi:plaintext;
 }
-
 
 /* Official storefront links */
 .store-cta{
