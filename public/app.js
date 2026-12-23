@@ -98,7 +98,7 @@
         if(!reply)throw new Error('پاسخ خالی از سرور دریافت شد.');
         appendMessage(reply,'bot-reply');
       }catch(error){
-        appendMessage('وای، فعلاً نتونستم به مغز هوشمندم وصل بشم! 😅 چند لحظه دیگه دوباره امتحان کن.','bot-reply');
+        appendMessage('ای وای رفیق! 😅🧡 الان سرویس هوشمند قشم بازار یه لحظه قاطی کرده. لطفاً چند ثانیه دیگه دوباره پیام بده.','bot-reply');
         console.error('Z API error:',error);
       }finally{thinking.remove();}
     }
