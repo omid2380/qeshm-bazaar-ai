@@ -1,20 +1,22 @@
-# Qeshm Bazaar AI — UI prototype
+# Qeshm Bazaar AI — Z
 
-A Persian RTL floating AI shopping-assistant chat interface for Qeshm Bazaar.
+رابط فارسی و راست‌چین دستیار خرید قشم بازار.
 
-## Run locally
-Open `public/index.html` in a browser.
+## فروشگاه رسمی
+https://bazarqeshm.com/
 
-## Logo
-Place the approved circular assistant logo at:
-`public/assets/assistant-logo.png`
+## اجرای محلی
+فایل `public/index.html` را در مرورگر باز کنید.
 
-## Current scope
-- Floating launcher at bottom-right
-- Animated chat panel
-- Responsive desktop/mobile layout
-- Persian welcome message and quick prompts
-- Demo-only response placeholder
+## امکانات فعلی
+- دکمه شناور و پنجره گفتگوی واکنش‌گرا
+- تم‌های ظاهری و ذخیره تنظیمات
+- نگهداری گفتگوها در مرورگر
+- لینک مستقیم فروشگاه قشم بازار در صفحه و پنجره چت
+- راهنمایی مشتری برای مراجعه به فروشگاه رسمی
 
-## Next step
-Connect the chat UI to a server-side API endpoint. Keep provider/API secrets on the server (for example, Cloudflare Worker secrets); never place secret tokens in browser JavaScript.
+## وضعیت اتصال هوش مصنوعی
+این نسخه هنوز به API مدل هوش مصنوعی یا API محصولات میکسین متصل نیست. پیام‌های داخل چت فعلاً راهنمای مراجعه به فروشگاه هستند و نباید به‌عنوان پاسخ هوشمند یا اطلاعات زنده محصولات تلقی شوند.
+
+## مرحله بعد برای فعال‌سازی کامل
+یک API سمت سرور لازم است تا درخواست‌های چت را به مدل هوش مصنوعی بفرستد و در صورت فراهم بودن API رسمی فروشگاه، اطلاعات واقعی محصولات، قیمت و موجودی را دریافت کند. کلیدهای محرمانه باید فقط در Secretهای سرور (مثلاً Cloudflare Worker) نگهداری شوند؛ هرگز آن‌ها را در کد مرورگر یا مخزن عمومی قرار ندهید.
