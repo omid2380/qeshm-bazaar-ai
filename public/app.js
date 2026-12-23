@@ -14,6 +14,7 @@
       return;
     }
 
+    const STORE_URL='https://bazarqeshm.com/';
     const KEYS={ui:'qb-z-ui-v2',theme:'qb-z-theme-v1'};
     const welcomeHTML=messages.innerHTML;
     let currentMessages=[];
@@ -83,7 +84,16 @@
     function send(text){
       const value=String(text||'').trim();if(!value)return;
       appendMessage(value,'user-message');input.value='';
-      appendMessage('این نسخه هنوز به API هوش مصنوعی وصل نشده؛ فعلاً فقط پیش‌نمایش ظاهریه. 🧡','typing');
+      appendMessage('برای دیدن محصولات واقعی، قیمت‌ها و ثبت سفارش از فروشگاه قشم بازار دیدن کن. 🧡','typing');
+      const answer=messages.lastElementChild;
+      if(answer){
+        answer.classList.add('assistant-store-answer');
+        const link=document.createElement('a');
+        link.href=STORE_URL;link.target='_blank';link.rel='noopener noreferrer';
+        link.textContent='🛍️ ورود به قشم بازار';
+        answer.appendChild(document.createElement('br'));
+        answer.appendChild(link);
+      }
     }
     form.addEventListener('submit',event=>{event.preventDefault();send(input.value);});
     messages.addEventListener('click',event=>{const button=event.target.closest('.quick-actions button');if(button)send(button.dataset.prompt||button.textContent);});
