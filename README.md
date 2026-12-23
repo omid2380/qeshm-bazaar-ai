@@ -1,22 +1,40 @@
 # Qeshm Bazaar AI — Z
 
-رابط فارسی و راست‌چین دستیار خرید قشم بازار.
+رابط فارسی دستیار خرید قشم بازار به‌همراه API مستقل Cloudflare Worker.
 
 ## فروشگاه رسمی
 https://bazarqeshm.com/
 
-## اجرای محلی
-فایل `public/index.html` را در مرورگر باز کنید.
+## بخش‌ها
+- public/: رابط کاربری وب و پنجره چت
+- worker/index.js: API دستیار Z
+- wrangler.toml: تنظیمات Worker و اتصال Workers AI
 
-## امکانات فعلی
-- دکمه شناور و پنجره گفتگوی واکنش‌گرا
-- تم‌های ظاهری و ذخیره تنظیمات
-- نگهداری گفتگوها در مرورگر
-- لینک مستقیم فروشگاه قشم بازار در صفحه و پنجره چت
-- راهنمایی مشتری برای مراجعه به فروشگاه رسمی
+## API
+- GET /health: بررسی سلامت سرویس
+- POST /api/chat: چت وب‌سایت؛ ورودی JSON شامل messages و خروجی JSON شامل reply
+- POST /v1/chat/completions: endpoint سازگار با قالب OpenAI Chat Completions و محافظت‌شده با Bearer API key
 
-## وضعیت اتصال هوش مصنوعی
-این نسخه هنوز به API مدل هوش مصنوعی یا API محصولات میکسین متصل نیست. پیام‌های داخل چت فعلاً راهنمای مراجعه به فروشگاه هستند و نباید به‌عنوان پاسخ هوشمند یا اطلاعات زنده محصولات تلقی شوند.
+## راه‌اندازی در Cloudflare
+1. از داشبورد Cloudflare یک Worker با نام qeshm-bazaar-z-api بساز و فایل worker/index.js را به‌عنوان کد Worker قرار بده؛ یا با Wrangler از ریشه مخزن npx wrangler deploy را اجرا کن.
+2. در Worker بخش Settings → Bindings، یک Workers AI binding با نام دقیق AI اضافه کن. فایل wrangler.toml همین binding را تعریف می‌کند.
+3. در Settings → Variables and Secrets، یک Secret با نام Z_API_KEY بساز و کلید اختصاصی تولیدشده را در آن قرار بده. این کلید را در GitHub یا کد مرورگر قرار نده.
+4. پس از Deploy، آدرس Worker شبیه https://qeshm-bazaar-z-api.YOUR-SUBDOMAIN.workers.dev خواهد بود.
+5. مقدار YOUR-SUBDOMAIN را در خط API_URL فایل public/app.js با زیردامنه واقعی Cloudflare جایگزین کن و commit کن؛ سپس سایت را hard refresh کن.
 
-## مرحله بعد برای فعال‌سازی کامل
-یک API سمت سرور لازم است تا درخواست‌های چت را به مدل هوش مصنوعی بفرستد و در صورت فراهم بودن API رسمی فروشگاه، اطلاعات واقعی محصولات، قیمت و موجودی را دریافت کند. کلیدهای محرمانه باید فقط در Secretهای سرور (مثلاً Cloudflare Worker) نگهداری شوند؛ هرگز آن‌ها را در کد مرورگر یا مخزن عمومی قرار ندهید.
+## اتصال کلاینت سازگار با OpenAI
+- Base URL: https://qeshm-bazaar-z-api.YOUR-SUBDOMAIN.workers.dev/v1
+- Endpoint: /chat/completions
+- API Key: مقدار Secret با نام Z_API_KEY
+- Model label: qeshm-bazaar-z
+
+این endpoint از قالب پیام‌های OpenAI Chat Completions استفاده می‌کند؛ سازگاری نهایی با پنل اتصال Mixin باید با فیلدهای همان پنل تست شود.
+
+## وضعیت محصولات
+مدل زبانی پاسخ گفتگویی تولید می‌کند، اما API محصولات/قیمت/موجودی میکسین هنوز متصل نشده است. دستیار نباید قیمت یا موجودی را جعل کند. برای پاسخ دقیق درباره کالاها باید بعداً API رسمی فروشگاه به Worker متصل شود.
+
+## امنیت و هزینه
+- کلید Z_API_KEY فقط باید به‌صورت Cloudflare Secret ذخیره شود.
+- کلید Cloudflare Account را در سایت یا مخزن عمومی قرار نده.
+- Workers AI بر اساس مصرف حساب Cloudflare هزینه/سهمیه دارد؛ قبل از استفاده عمومی بخش AI billing/usage را بررسی کن.
+- محدودیت ساده درخواست در این Worker best-effort و در سطح هر نمونه اجراست؛ برای ترافیک عمومی، Cloudflare Rate Limiting یا Turnstile را هم فعال کن.
