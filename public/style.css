@@ -57,3 +57,6 @@ button,input{font:inherit}
 .qb-footer span{color:var(--qb-orange)}
 @media(max-width:520px){.qb-launcher{right:15px;bottom:15px;width:68px;height:68px}.qb-panel{right:10px;bottom:91px;width:calc(100vw - 20px);height:min(620px,calc(100dvh - 105px));border-radius:17px}.qb-panel.fullscreen{inset:0!important;border-radius:0}.qb-header{height:70px;min-height:70px;padding:8px 10px}.qb-avatar{width:43px;height:43px;flex-basis:43px}.qb-brand strong{font-size:10px}.header-actions{gap:4px}.icon-btn{width:29px;height:29px}.demo-copy{padding:38px 20px}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+/* Assistant name and subtle creator credit */
+.qb-brand .qb-assistant-name{font-size:19px;line-height:1.35;letter-spacing:.2px;color:#3d2b1d}
+.qb-brand .qb-credit{display:block;margin-top:4px;font-size:8px;line-height:1.5;color:#b5a494;font-weight:400;white-space:normal}
