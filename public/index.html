@@ -10,9 +10,10 @@
 <body>
   <main class="demo-wrap">
     <div class="demo-copy">
-      <span class="eyebrow">QESHM BAZAAR AI</span>
+      <span class="eyebrow">QESHM BAZAAR AI <span>✦</span></span>
       <h1>خرید راحت‌تر، با یه دستیار باهوش! 🧡</h1>
       <p>این پیش‌نمایش رابط کاربری دستیار هوشمند قشم بازار است. دکمه شناور پایین صفحه را بزن و باهاش گفتگو کن.</p>
+      <div class="demo-pills"><span>🛍️ پیشنهاد خرید</span><span>💬 گفتگوی راحت</span><span>🧡 همراه قشم بازار</span></div>
     </div>
   </main>
 
@@ -27,14 +28,18 @@
       <header class="qb-header">
         <div class="qb-brand">
           <div class="qb-avatar"><img src="./assets/assistant-logo.png" alt=""></div>
-          <div>
+          <div class="brand-copy">
             <strong>🤖 دستیار هوشمند قشم بازار 🧡</strong>
             <span><i></i> آنلاین و آماده کمکت</span>
           </div>
         </div>
         <div class="header-actions">
-          <button id="qbMinimize" class="icon-btn" aria-label="بستن پنجره">−</button>
-          <button id="qbClose" class="icon-btn close-btn" aria-label="بستن گفتگو">×</button>
+          <button id="qbMinimize" class="icon-btn" aria-label="کوچک کردن پنجره" title="کوچک کردن">−</button>
+          <button id="qbFullscreen" class="icon-btn" aria-label="تمام صفحه" title="تمام صفحه">
+            <svg class="expand-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3H3v5M16 3h5v5M3 16v5h5M21 16v5h-5"/></svg>
+            <svg class="compress-icon" viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3v5H3M16 3v5h5M3 16h5v5M21 16h-5v5"/></svg>
+          </button>
+          <button id="qbClose" class="icon-btn close-btn" aria-label="بستن گفتگو" title="بستن">×</button>
         </div>
       </header>
 
@@ -59,7 +64,7 @@
 
       <form class="composer" id="qbForm">
         <input id="qbInput" type="text" placeholder="مثلاً یه هدفون خوب می‌خوام..." autocomplete="off" maxlength="1000">
-        <button type="submit" aria-label="ارسال پیام">➤</button>
+        <button type="submit" aria-label="ارسال پیام" title="ارسال">➤</button>
       </form>
       <footer class="qb-footer">پاسخ‌گو با هوش مصنوعی <span>✦</span> قشم بازار</footer>
     </section>
