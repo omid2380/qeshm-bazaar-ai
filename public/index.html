@@ -1,0 +1,69 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#fff5e9">
+  <title>دستیار هوشمند قشم بازار</title>
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+  <main class="demo-wrap">
+    <div class="demo-copy">
+      <span class="eyebrow">QESHM BAZAAR AI</span>
+      <h1>خرید راحت‌تر، با یه دستیار باهوش! 🧡</h1>
+      <p>این پیش‌نمایش رابط کاربری دستیار هوشمند قشم بازار است. دکمه شناور پایین صفحه را بزن و باهاش گفتگو کن.</p>
+    </div>
+  </main>
+
+  <div class="qb-widget" id="qbWidget">
+    <button class="qb-launcher" id="qbLauncher" aria-label="باز کردن دستیار هوشمند">
+      <img src="./assets/assistant-logo.png" alt="لوگوی دستیار هوشمند قشم بازار">
+      <span class="online-dot"></span>
+      <span class="launcher-hint">کمک خرید می‌خوای؟ 👋</span>
+    </button>
+
+    <section class="qb-panel" id="qbPanel" aria-label="گفتگوی دستیار هوشمند" aria-hidden="true">
+      <header class="qb-header">
+        <div class="qb-brand">
+          <div class="qb-avatar"><img src="./assets/assistant-logo.png" alt=""></div>
+          <div>
+            <strong>دستیار هوشمند قشم بازار</strong>
+            <span><i></i> آنلاین و آماده کمکت</span>
+          </div>
+        </div>
+        <div class="header-actions">
+          <button id="qbMinimize" class="icon-btn" aria-label="بستن پنجره">−</button>
+          <button id="qbClose" class="icon-btn close-btn" aria-label="بستن گفتگو">×</button>
+        </div>
+      </header>
+
+      <div class="qb-body" id="qbMessages" aria-live="polite">
+        <div class="welcome-chip">امروز قراره چی پیدا کنیم؟ ✨</div>
+        <article class="message bot-message">
+          <div class="message-avatar">🤖</div>
+          <div class="bubble">
+            سلام رفیق! 👋😍<br>
+            به قشم بازار خوش اومدی! من دستیار هوشمندتم.<br>
+            بگو دنبال چی می‌گردی تا با هم بهترین گزینه رو پیدا کنیم. 🛍️
+          </div>
+        </article>
+        <div class="quick-title">از اینجا شروع کنیم؟</div>
+        <div class="quick-actions">
+          <button data-prompt="دنبال یه محصول خاص می‌گردم 🔎">🔎 پیدا کردن محصول</button>
+          <button data-prompt="با بودجه من چی پیشنهاد می‌دی؟ 💰">💰 پیشنهاد با بودجه</button>
+          <button data-prompt="می‌خوام چند محصول رو مقایسه کنم ⚖️">⚖️ مقایسه محصولات</button>
+          <button data-prompt="خرید اقساطی چطوریه؟ 🧡">🧡 خرید اقساطی</button>
+        </div>
+      </div>
+
+      <form class="composer" id="qbForm">
+        <input id="qbInput" type="text" placeholder="مثلاً یه هدفون خوب می‌خوام..." autocomplete="off" maxlength="1000">
+        <button type="submit" aria-label="ارسال پیام">➤</button>
+      </form>
+      <footer class="qb-footer">پاسخ‌گو با هوش مصنوعی <span>✦</span> قشم بازار</footer>
+    </section>
+  </div>
+  <script src="./app.js"></script>
+</body>
+</html>
